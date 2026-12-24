@@ -310,19 +310,27 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nenq2"]
 size = Vector2(10.5, 13)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmjkf"]
+size = Vector2(18, 13)
+
 [node name="enemy" type="CharacterBody2D" unique_id=840668936 groups=["enemy"]]
 script = ExtResource("1_nenq2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1707138543]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_fbd8b")
-animation = &"death"
+animation = &"idle"
 autoplay = "idle"
-frame = 3
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=910382954]
 light_mask = 5
 visibility_layer = 7
 position = Vector2(1.75, -0.5)
 shape = SubResource("RectangleShape2D_nenq2")
+
+[node name="enehitbox" type="Node2D" parent="." unique_id=1895318462]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enehitbox" unique_id=9258614]
+position = Vector2(16, -0.5)
+shape = SubResource("RectangleShape2D_mmjkf")
+debug_color = Color(0.86276853, 0.31057388, 0.47648597, 0.41960785)

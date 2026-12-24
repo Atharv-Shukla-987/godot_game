@@ -318,7 +318,7 @@ size = Vector2(39.5, 53)
 [node name="player" type="CharacterBody2D" unique_id=500543019]
 script = ExtResource("1_g2els")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1123620777]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1123620777 groups=["player"]]
 position = Vector2(-1, -37)
 scale = Vector2(1.7600001, 2.0600002)
 sprite_frames = SubResource("SpriteFrames_fbd8b")

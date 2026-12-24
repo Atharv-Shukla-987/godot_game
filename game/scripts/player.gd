@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-
+var health = 100
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 var damage = 5 
@@ -39,18 +39,27 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	
+
 func attack():
-		animated_sprite.play("attack")
-		collision_shape_2d.disabled= false
-		await get_tree().create_timer(0.6).timeout
-		collision_shape_2d.disabled = true
-		is_attacking=false
+	is_attacking = true
+	hitbox.scale.x = -1 if animated_sprite.flip_h else 1
+	animated_sprite.play("attack")
+	collision_shape_2d.set_deferred("disabled", false)
+	await get_tree().create_timer(0.6).timeout
+	collision_shape_2d.set_deferred("disabled", true)
+	is_attacking = false
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	print("AA")
 	if body.is_in_group("enemy"):
-		print("BB")
 		body.dmg(damage)
+		
+func dmg1(dam):
+	health-=dam
+	if health <= 0 :
+		animated_sprite.play("death")
+		await get_tree().create_timer(1).timeout
+		queue_free()
+	animated_sprite.play("hurt")
 		
 		
 		
